@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel del recepcionista · ITSpecialists</title>
+<title>Panel del recepcionista · AG Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -256,8 +256,8 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
 <div class="shell">
   <aside class="side" aria-label="Navegación principal">
     <div class="brand">
-      <span class="mark" aria-hidden="true">IT</span>
-      <span><b>ITSpecialists</b><small>Recepcionista con IA · Barrie, Ontario</small></span>
+      <span class="mark" aria-hidden="true">AG</span>
+      <span><b>AG Lab</b><small>Recepcionista con IA</small></span>
     </div>
     <div class="navlabel">GESTIÓN</div>
     <nav class="nav" id="sideNav" aria-label="Secciones del panel">
@@ -283,7 +283,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
     <header class="topbar">
       <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#51606F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Buscar por nombre, número o recado…" aria-label="Buscar por nombre, número o recado"></label>
       <div class="status-pill" role="status"><span class="dot idle" id="connDot" aria-hidden="true"></span><span id="statusText">Sin conexión</span></div>
-      <div class="userchip"><span class="avatar" aria-hidden="true">IT</span><span class="meta"><b style="font-size:13.5px">Mesa de ayuda</b><small>Equipo de ITSpecialists</small></span></div>
+      <div class="userchip"><span class="avatar" aria-hidden="true">AG</span><span class="meta"><b style="font-size:13.5px">Mesa de ayuda</b><small>Equipo de AG Lab</small></span></div>
     </header>
 
     <main class="content" id="main">
@@ -291,7 +291,6 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
         <div><h1 id="greetTitle">Buenos días</h1><p id="greetSub">Conectando con la API del recepcionista…</p></div>
         <span class="sp"></span>
         <button class="btn" type="button" id="exportBtn">Exportar informe del día</button>
-        <a class="btn primary" href="https://itspecialists.ca/booking" target="_blank" rel="noopener">Abrir página de reservas</a>
       </div>
 
       <section class="live-strip" aria-label="Indicadores principales">
@@ -315,7 +314,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
         <section class="card" id="bookings" aria-labelledby="bookH">
           <div class="card-h"><h2 id="bookH">Reservas</h2><span class="badge b-soon">Próximamente</span></div>
           <div class="card-b">
-            <div class="empty">El recepcionista orienta a quienes quieren reservar hacia <a href="https://itspecialists.ca/booking" target="_blank" rel="noopener">itspecialists.ca/booking</a>. La gestión de reservas desde el panel estará disponible próximamente.</div>
+            <div class="empty">La gestión de reservas estará disponible próximamente.</div>
           </div>
         </section>
       </div>
@@ -394,7 +393,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
               <audio id="voiceAudio" hidden></audio>
             </div>
             <label>Saludo
-              <textarea id="voiceGreet" rows="3" maxlength="500" aria-label="Saludo de la llamada"></textarea>
+              <textarea id="voiceGreet" rows="3" maxlength="500" aria-label="Saludo de la llamada" placeholder="Escribe un saludo nuevo para actualizarlo"></textarea>
             </label>
             <label>Duración máxima de la llamada (1–30 minutos)
               <input id="voiceMax" type="number" min="1" max="30" step="1" aria-label="Duración máxima en minutos">
@@ -424,7 +423,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
               <label>URL base de la API
                 <input id="setUrl" type="url" placeholder="https://rcp.andresgomez.store" autocomplete="off">
               </label>
-              <button type="button" class="btn small" id="useITSpecialists">Usar API de ITSpecialists</button>
+              <button type="button" class="btn small" id="useDefaultApi">Usar conexión predeterminada</button>
               <label>Token de la API
                 <input id="setToken" type="password" placeholder="DASHBOARD_TOKEN del archivo .env" autocomplete="off">
               </label>
@@ -439,7 +438,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
           </div>
         </section>
       </div>
-      <footer class="note" id="footNote">Panel del recepcionista · ITSpecialists. Conéctate para cargar los datos.</footer>
+      <footer class="note" id="footNote">Panel del recepcionista · AG Lab. Conéctate para cargar los datos.</footer>
     </main>
   </div>
 </div>
@@ -451,10 +450,10 @@ const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const esc=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const ITSPECIALISTS_API="https://rcp.andresgomez.store";
+const DEFAULT_API="https://rcp.andresgomez.store";
 
 const store={
-  load(){return{url:localStorage.getItem("rx_api_url")||ITSPECIALISTS_API,token:localStorage.getItem("rx_api_token")||""};},
+  load(){return{url:localStorage.getItem("rx_api_url")||DEFAULT_API,token:localStorage.getItem("rx_api_token")||""};},
   save(u,t){localStorage.setItem("rx_api_url",u);localStorage.setItem("rx_api_token",t);}
 };
 async function api(path,{url,token}=store.load()){
@@ -508,7 +507,7 @@ function renderHead(){
   $("#greetSub").textContent=today+" · "+(st.calls_recorded??0)+" llamadas registradas · "+(st.messages_recorded??0)+" recados recibidos.";
   $("#navCallCount").textContent=st.calls_recorded??"–";
   $("#navMsgCount").textContent=st.messages_recorded??"–";
-  $("#footNote").textContent="Panel del recepcionista · "+(st.business_slug||"ITSpecialists")+" · Datos de "+store.load().url;
+  $("#footNote").textContent="Panel del recepcionista · AG Lab · Datos de "+store.load().url;
 }
 
 function renderKpis(){
@@ -647,7 +646,10 @@ function fillVoiceForm(){
   const sel=$("#voiceId");
   if(sel&&!sel.dataset.filled){sel.innerHTML=VOICES.map(v=>"<option>"+esc(v)+"</option>").join("");sel.dataset.filled="1";}
   if(sel)sel.value=c.voice||"marin";
-  if($("#voiceGreet"))$("#voiceGreet").value=c.greeting||"";
+  const greeting=c.greeting||"";
+  const sourceBusiness=c.business||"";
+  const hasOtherBrand=sourceBusiness&&sourceBusiness!=="AG Lab"&&greeting.toLowerCase().includes(sourceBusiness.toLowerCase());
+  $("#voiceGreet").value=hasOtherBrand?"":greeting;
   if($("#voiceMax"))$("#voiceMax").value=c.max_duration_min??5;
 }
 
@@ -656,10 +658,13 @@ async function submitVoice(e){
   const btn=$("#voiceSave"),msg=$("#voiceMsg");
   btn.disabled=true;msg.textContent="Guardando…";
   try{
-    const r=await apiPatch("/api/config",{voice_id:$("#voiceId").value,greeting:$("#voiceGreet").value,max_duration_min:parseInt($("#voiceMax").value,10)});
+    const changes={voice_id:$("#voiceId").value,max_duration_min:parseInt($("#voiceMax").value,10)};
+    const greeting=$("#voiceGreet").value.trim();
+    if(greeting)changes.greeting=greeting;
+    const r=await apiPatch("/api/config",changes);
     const v=(r.values||{});
     if(v.voice_id)$("#voiceId").value=v.voice_id;
-    if(v.greeting)$("#voiceGreet").value=v.greeting;
+    if(changes.greeting&&v.greeting)$("#voiceGreet").value=v.greeting;
     msg.textContent="Cambios guardados. Se aplican desde la siguiente llamada.";
     toast("Configuración de voz guardada.");
   }catch(err){msg.textContent="Error: "+err.message;}
@@ -685,7 +690,7 @@ function renderConfig(){
   const box=$("#configBox");
   const c=cache.config;
   if(!c){box.innerHTML="<dt>–</dt><dd class=\"muted\">Conéctate para ver la configuración.</dd>";return;}
-  const rows=[["Negocio",c.business+" ("+(c.type||"")+")"],["Zona horaria",c.timezone],["Modelo de voz",c.model],["Voz",c.voice],["Idiomas",(c.languages||[]).join(", ")],["Preguntas frecuentes",c.faqs],["Destinos de transferencia",c.transfers],["Saludo",c.greeting]];
+  const rows=[["Panel","AG Lab"],["Modelo de voz",c.model],["Voz",c.voice],["Idiomas",(c.languages||[]).join(", ")],["Preguntas frecuentes",c.faqs],["Destinos de transferencia",c.transfers]];
   box.innerHTML=rows.map(([k,v])=>"<dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd>").join("");
 }
 
@@ -726,7 +731,7 @@ function exportCSV(){
   cache.calls.forEach(c=>{out+=["call",c.start,c.caller,"",c.duration_seconds,(c.outcomes||[]).join("|")].map(q).join(",")+"\n";});
   cache.messages.forEach(m=>{out+=["message",m.timestamp,m.caller_name,m.callback_number,"",m.message].map(q).join(",")+"\n";});
   const day=new Date().toISOString().slice(0,10);
-  download("itspecialists-informe-"+day+".csv",out);
+  download("ag-lab-informe-"+day+".csv",out);
   toast("Informe del día exportado ("+(cache.calls.length+cache.messages.length)+" filas).");
 }
 
@@ -753,9 +758,9 @@ document.addEventListener("change",e=>{
   const r=e.target&&e.target.closest?e.target.closest('input[name="theme"]'):null;
   if(r){applyTheme(r.value);toast("Tema: "+r.value+".");}
 });
-$("#useITSpecialists").addEventListener("click",()=>{
-  $("#setUrl").value=ITSPECIALISTS_API;
-  $("#setToken").value=store.load().url.replace(/\/$/,"")===ITSPECIALISTS_API?store.load().token:"";
+$("#useDefaultApi").addEventListener("click",()=>{
+  $("#setUrl").value=DEFAULT_API;
+  $("#setToken").value=store.load().url.replace(/\/$/,"")===DEFAULT_API?store.load().token:"";
   $("#setToken").focus();
 });
 $("#settingsForm").addEventListener("submit",async e=>{
