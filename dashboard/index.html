@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receptionist Console · ITSpecialists</title>
+<title>Panel del recepcionista · ITSpecialists</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -252,155 +252,155 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to dashboard</a>
+<a class="skip" href="#main">Ir al panel</a>
 <div class="shell">
-  <aside class="side" aria-label="Primary">
+  <aside class="side" aria-label="Navegación principal">
     <div class="brand">
       <span class="mark" aria-hidden="true">IT</span>
-      <span><b>ITSpecialists</b><small>AI receptionist · Barrie, ON</small></span>
+      <span><b>ITSpecialists</b><small>Recepcionista con IA · Barrie, Ontario</small></span>
     </div>
-    <div class="navlabel">MANAGE</div>
-    <nav class="nav" id="sideNav" aria-label="Dashboard sections">
-      <a href="#overview" class="active">Overview</a>
-      <a href="#calls">Calls <span class="count" id="navCallCount">–</span></a>
-      <a href="#bookings">Bookings</a>
-      <a href="#messages">Messages <span class="count" id="navMsgCount">–</span></a>
-      <a href="#performance">Performance</a>
-      <a href="#spend">Spend</a>
-      <a href="#testcall">Test call</a>
-      <a href="#voicecfg">Voice</a>
-      <a href="#settings">Settings</a>
+    <div class="navlabel">GESTIÓN</div>
+    <nav class="nav" id="sideNav" aria-label="Secciones del panel">
+      <a href="#overview" class="active">Resumen</a>
+      <a href="#calls">Llamadas <span class="count" id="navCallCount">–</span></a>
+      <a href="#bookings">Reservas</a>
+      <a href="#messages">Recados <span class="count" id="navMsgCount">–</span></a>
+      <a href="#performance">Rendimiento</a>
+      <a href="#spend">Consumo</a>
+      <a href="#testcall">Llamada de prueba</a>
+      <a href="#voicecfg">Voz</a>
+      <a href="#settings">Configuración</a>
     </nav>
-    <div class="navlabel">AI AGENT</div>
+    <div class="navlabel">AGENTE DE IA</div>
     <div class="ai-card">
-      <div class="row"><span class="dot" id="agentDot" aria-hidden="true"></span><b id="agentStateLabel">Receptionist on duty</b></div>
-      <p>Answering in English · FAQs, message taking &amp; booking redirects. Manual takeover any time.</p>
-      <button type="button" data-soon="Manual call takeover">Take over calls</button>
+      <div class="row"><span class="dot" id="agentDot" aria-hidden="true"></span><b id="agentStateLabel">Recepcionista de turno</b></div>
+      <p>Responde preguntas frecuentes, toma recados y orienta sobre reservas.</p>
+      <button type="button" data-soon="Atención manual de llamadas">Tomar el control de las llamadas</button>
     </div>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#51606F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Search callers, numbers, messages…" aria-label="Search callers, numbers, messages"></label>
-      <div class="status-pill" role="status"><span class="dot idle" id="connDot" aria-hidden="true"></span><span id="statusText">Not connected</span></div>
-      <div class="userchip"><span class="avatar" aria-hidden="true">IT</span><span class="meta"><b style="font-size:13.5px">Service desk</b><small>ITSpecialists staff</small></span></div>
+      <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#51606F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Buscar por nombre, número o recado…" aria-label="Buscar por nombre, número o recado"></label>
+      <div class="status-pill" role="status"><span class="dot idle" id="connDot" aria-hidden="true"></span><span id="statusText">Sin conexión</span></div>
+      <div class="userchip"><span class="avatar" aria-hidden="true">IT</span><span class="meta"><b style="font-size:13.5px">Mesa de ayuda</b><small>Equipo de ITSpecialists</small></span></div>
     </header>
 
     <main class="content" id="main">
       <div class="pagehead" id="overview">
-        <div><h1 id="greetTitle">Good morning</h1><p id="greetSub">Connecting to the receptionist API…</p></div>
+        <div><h1 id="greetTitle">Buenos días</h1><p id="greetSub">Conectando con la API del recepcionista…</p></div>
         <span class="sp"></span>
-        <button class="btn" type="button" id="exportBtn">Export day report</button>
-        <a class="btn primary" href="https://itspecialists.ca/booking" target="_blank" rel="noopener">Open booking page</a>
+        <button class="btn" type="button" id="exportBtn">Exportar informe del día</button>
+        <a class="btn primary" href="https://itspecialists.ca/booking" target="_blank" rel="noopener">Abrir página de reservas</a>
       </div>
 
-      <section class="live-strip" aria-label="Key figures">
-        <div class="kpi od-stat"><small>Calls recorded</small><strong id="kpiCalls">–</strong><span class="trend" id="kpiCallsSub">–</span></div>
-        <div class="kpi od-stat"><small>Messages taken</small><strong id="kpiMsgs">–</strong><span class="trend" id="kpiMsgsSub">–</span></div>
-        <div class="kpi od-stat"><small>Twilio balance</small><strong id="kpiBal">–</strong><span class="trend" id="kpiBalSub">–</span></div>
-        <div class="kpi od-stat"><small>Last call</small><strong id="kpiLast" style="font-size:19px">–</strong><span class="trend" id="kpiLastSub">–</span></div>
+      <section class="live-strip" aria-label="Indicadores principales">
+        <div class="kpi od-stat"><small>Llamadas registradas</small><strong id="kpiCalls">–</strong><span class="trend" id="kpiCallsSub">–</span></div>
+        <div class="kpi od-stat"><small>Recados recibidos</small><strong id="kpiMsgs">–</strong><span class="trend" id="kpiMsgsSub">–</span></div>
+        <div class="kpi od-stat"><small>Saldo de Twilio</small><strong id="kpiBal">–</strong><span class="trend" id="kpiBalSub">–</span></div>
+        <div class="kpi od-stat"><small>Última llamada</small><strong id="kpiLast" style="font-size:19px">–</strong><span class="trend" id="kpiLastSub">–</span></div>
       </section>
 
       <div class="grid2" style="margin-bottom:14px">
         <section class="card" id="calls" aria-labelledby="callsH">
-          <div class="card-h"><h2 id="callsH">Calls</h2><span class="badge b-soon">Live view · Coming soon</span>
-            <span class="right"><span class="tabs" role="tablist" aria-label="Call filter"><button class="tab" role="tab" aria-selected="true" type="button" data-filter="all">All</button><button class="tab" role="tab" aria-selected="false" type="button" data-filter="message">Messages</button><button class="tab" role="tab" aria-selected="false" type="button" data-filter="transfer">Transfers</button></span><button class="btn small" type="button" id="callsRefresh">Refresh</button></span>
+          <div class="card-h"><h2 id="callsH">Llamadas</h2><span class="badge b-soon">Vista en vivo · Próximamente</span>
+            <span class="right"><span class="tabs" role="tablist" aria-label="Filtrar llamadas"><button class="tab" role="tab" aria-selected="true" type="button" data-filter="all">Todas</button><button class="tab" role="tab" aria-selected="false" type="button" data-filter="message">Recados</button><button class="tab" role="tab" aria-selected="false" type="button" data-filter="transfer">Transferencias</button></span><button class="btn small" type="button" id="callsRefresh">Actualizar</button></span>
           </div>
           <div class="card-b">
-            <div class="empty" style="margin-bottom:10px">Live call monitoring and takeover are <b>coming soon</b>. Recorded calls with transcripts appear below.</div>
-            <div id="callsList"><p class="muted">Loading…</p></div>
+            <div class="empty" style="margin-bottom:10px">Aquí aparecen las llamadas registradas con sus transcripciones. El monitoreo y el control de llamadas en vivo estarán disponibles próximamente.</div>
+            <div id="callsList"><p class="muted">Cargando…</p></div>
           </div>
         </section>
 
         <section class="card" id="bookings" aria-labelledby="bookH">
-          <div class="card-h"><h2 id="bookH">Bookings</h2><span class="badge b-soon">Coming soon</span></div>
+          <div class="card-h"><h2 id="bookH">Reservas</h2><span class="badge b-soon">Próximamente</span></div>
           <div class="card-b">
-            <div class="empty">The receptionist never books directly — callers are sent to <a href="https://itspecialists.ca/booking" target="_blank" rel="noopener">itspecialists.ca/booking</a>. In-dashboard booking management is <b>coming soon</b>.</div>
+            <div class="empty">El recepcionista orienta a quienes quieren reservar hacia <a href="https://itspecialists.ca/booking" target="_blank" rel="noopener">itspecialists.ca/booking</a>. La gestión de reservas desde el panel estará disponible próximamente.</div>
           </div>
         </section>
       </div>
 
       <div class="grid2" style="margin-bottom:14px">
         <section class="card" id="messages" aria-labelledby="msgH">
-          <div class="card-h"><h2 id="msgH">Messages</h2><span class="badge b-queue" id="msgBadge">–</span><span class="right"><button class="btn small" type="button" id="msgRefresh">Refresh</button></span></div>
+          <div class="card-h"><h2 id="msgH">Recados</h2><span class="badge b-queue" id="msgBadge">–</span><span class="right"><button class="btn small" type="button" id="msgRefresh">Actualizar</button></span></div>
           <div class="card-b">
-            <div id="msgList"><p class="muted">Loading…</p></div>
-            <form class="replybox" id="replyForm"><input type="text" id="replyInput" placeholder="Replies are coming soon…" aria-label="Reply (coming soon)" disabled><button class="btn primary soon" type="submit">Send</button></form>
+            <div id="msgList"><p class="muted">Cargando…</p></div>
+            <form class="replybox" id="replyForm"><input type="text" id="replyInput" placeholder="Respuestas disponibles próximamente…" aria-label="Responder (próximamente)" disabled><button class="btn primary soon" type="submit">Enviar</button></form>
           </div>
         </section>
 
         <section class="card" id="visitors" aria-labelledby="visH">
-          <div class="card-h"><h2 id="visH">Visitor log</h2><span class="badge b-soon">Coming soon</span></div>
+          <div class="card-h"><h2 id="visH">Registro de visitas</h2><span class="badge b-soon">Próximamente</span></div>
           <div class="card-b">
-            <div class="empty">On-site visitor sign-in is <b>coming soon</b>. The phone receptionist takes messages in the Messages section.</div>
+            <div class="empty">El registro de visitas estará disponible próximamente. Los recados del recepcionista aparecen en la sección Recados.</div>
           </div>
         </section>
       </div>
 
       <div class="grid2" style="margin-bottom:14px">
         <section class="card" id="performance" aria-labelledby="perfH">
-          <div class="card-h"><h2 id="perfH">Performance · last 5 days</h2><span class="hint">Calls per day</span></div>
+          <div class="card-h"><h2 id="perfH">Rendimiento · últimos 5 días</h2><span class="hint">Llamadas por día</span></div>
           <div class="card-b">
-            <div class="chart" id="chart" role="img" aria-label="Calls per day chart"></div>
+            <div class="chart" id="chart" role="img" aria-label="Gráfico de llamadas por día"></div>
             <div class="axis" id="axis" aria-hidden="true"></div>
             <div class="od-grid mini3" style="margin-top:14px">
-              <div class="kpi od-stat"><small>Containment</small><strong>–</strong><span class="badge b-soon">Coming soon</span></div>
-              <div class="kpi od-stat"><small>Callback rate</small><strong>–</strong><span class="badge b-soon">Coming soon</span></div>
-              <div class="kpi od-stat"><small>Avg. duration</small><strong id="kpiAvgDur">–</strong></div>
+              <div class="kpi od-stat"><small>Resolución sin transferencia</small><strong>–</strong><span class="badge b-soon">Próximamente</span></div>
+              <div class="kpi od-stat"><small>Tasa de devolución de llamadas</small><strong>–</strong><span class="badge b-soon">Próximamente</span></div>
+              <div class="kpi od-stat"><small>Duración promedio</small><strong id="kpiAvgDur">–</strong></div>
             </div>
           </div>
         </section>
         <section class="card" aria-labelledby="feedH">
-          <div class="card-h"><h2 id="feedH">AI activity</h2><span class="badge b-live">From API</span></div>
+          <div class="card-h"><h2 id="feedH">Actividad del agente</h2><span class="badge b-live">Datos de la API</span></div>
           <div class="card-b">
-            <div class="feed" id="feed" aria-live="polite"><p class="muted">Loading…</p></div>
-            <div class="setrow od-row"><span class="od-field od-fill"><b>Auto-book when slot is free</b><small>Confirm without asking, within working hours</small></span><span class="badge b-soon od-fixed">Coming soon</span></div>
-            <div class="setrow od-row"><span class="od-field od-fill"><b>Agent language</b><small>Greeting + fallback voice</small></span><span class="badge b-soon od-fixed">Coming soon</span></div>
+            <div class="feed" id="feed" aria-live="polite"><p class="muted">Cargando…</p></div>
+            <div class="setrow od-row"><span class="od-field od-fill"><b>Reservar automáticamente si hay cupo</b><small>Confirmar dentro del horario de atención</small></span><span class="badge b-soon od-fixed">Próximamente</span></div>
+            <div class="setrow od-row"><span class="od-field od-fill"><b>Idioma del agente</b><small>Saludo y voz alternativa</small></span><span class="badge b-soon od-fixed">Próximamente</span></div>
           </div>
         </section>
       </div>
 
       <section class="card" id="testcall" aria-labelledby="testH" style="margin-bottom:14px">
-        <div class="card-h"><h2 id="testH">Test call</h2><span class="badge b-live">Live</span><span class="hint">Browser voice test · ~$0.03/min while talking</span></div>
+        <div class="card-h"><h2 id="testH">Llamada de prueba</h2><span class="badge b-live">En vivo</span><span class="hint">Prueba de voz desde el navegador</span></div>
         <div class="card-b">
           <form id="testForm" class="form">
-            <label>Simulate caller
-              <select id="testCaller"><option value="">Unknown caller</option></select>
+            <label>Simular una llamada
+              <select id="testCaller"><option value="">Persona desconocida</option></select>
             </label>
-            <p class="muted small">Pick a known company to hear its personalized greeting. The agent joins a private test room.</p>
+            <p class="muted small">Selecciona una empresa conocida para escuchar su saludo personalizado. El agente se conecta a una sala privada de prueba.</p>
             <div class="row">
-              <button type="submit" class="btn primary" id="testStart">Start test call</button>
+              <button type="submit" class="btn primary" id="testStart">Iniciar llamada de prueba</button>
               <span id="testMsg" class="muted small"></span>
             </div>
           </form>
           <div id="testResult" hidden>
-            <div class="setrow od-row"><span class="od-field od-fill"><b>Join link (expires in 15 min)</b><small>Open it in the phone browser — this PC has no mic.</small></span></div>
-            <div class="replybox" style="margin-top:0"><input type="text" id="testUrl" readonly aria-label="Test call join link"><button class="btn small" type="button" id="testCopy">Copy</button></div>
-            <p class="muted small" style="margin-top:8px">Room <span id="testRoom"></span> · hang up from the browser tab when done.</p>
+            <div class="setrow od-row"><span class="od-field od-fill"><b>Enlace para unirse (vence en 15 min)</b><small>Abre el enlace en este navegador o en tu celular.</small></span></div>
+            <div class="replybox" style="margin-top:0"><input type="text" id="testUrl" readonly aria-label="Enlace de la llamada de prueba"><button class="btn small" type="button" id="testCopy">Copiar</button></div>
+            <p class="muted small" style="margin-top:8px">Sala <span id="testRoom"></span> · Cuelga desde la pestaña cuando termines.</p>
           </div>
         </div>
       </section>
 
       <section class="card" id="voicecfg" aria-labelledby="voiceH" style="margin-bottom:14px">
-        <div class="card-h"><h2 id="voiceH">Voice &amp; behavior</h2><span class="badge b-live">Live</span><span class="hint">Applies to the next call · no restart</span></div>
+        <div class="card-h"><h2 id="voiceH">Voz y comportamiento</h2><span class="badge b-live">En vivo</span><span class="hint">Se aplica desde la siguiente llamada</span></div>
         <div class="card-b">
           <form id="voiceForm" class="form">
             <label>Voice
-              <select id="voiceId" aria-label="Agent voice"></select>
+              <select id="voiceId" aria-label="Voz del agente"></select>
             </label>
             <div class="row">
-              <button type="button" class="btn small" id="voicePlay">Play preview</button>
-              <span class="muted small">marin/verse have no preview — use a test call.</span>
+              <button type="button" class="btn small" id="voicePlay">Escuchar muestra</button>
+              <span class="muted small">Para escuchar marin o verse, inicia una llamada de prueba.</span>
               <audio id="voiceAudio" hidden></audio>
             </div>
-            <label>Greeting
-              <textarea id="voiceGreet" rows="3" maxlength="500" aria-label="Call greeting"></textarea>
+            <label>Saludo
+              <textarea id="voiceGreet" rows="3" maxlength="500" aria-label="Saludo de la llamada"></textarea>
             </label>
-            <label>Max call length (minutes, 1–30)
-              <input id="voiceMax" type="number" min="1" max="30" step="1" aria-label="Max call length in minutes">
+            <label>Duración máxima de la llamada (1–30 minutos)
+              <input id="voiceMax" type="number" min="1" max="30" step="1" aria-label="Duración máxima en minutos">
             </label>
             <div class="row">
-              <button type="submit" class="btn primary" id="voiceSave">Save</button>
+              <button type="submit" class="btn primary" id="voiceSave">Guardar</button>
               <span id="voiceMsg" class="muted small"></span>
             </div>
           </form>
@@ -409,36 +409,37 @@ footer.note{color:var(--muted);font-size:12.5px;margin-top:18px}
 
       <div class="grid2" style="margin-bottom:14px">
         <section class="card" id="spend" aria-labelledby="spendH">
-          <div class="card-h"><h2 id="spendH">Spend</h2><span class="hint">Twilio · this month</span><span class="right"><button class="btn small" type="button" id="spendRefresh">Refresh</button></span></div>
-          <div class="card-b"><div id="spendBody"><p class="muted">Loading…</p></div></div>
+          <div class="card-h"><h2 id="spendH">Consumo</h2><span class="hint">Twilio · este mes</span><span class="right"><button class="btn small" type="button" id="spendRefresh">Actualizar</button></span></div>
+          <div class="card-b"><div id="spendBody"><p class="muted">Cargando…</p></div></div>
         </section>
         <section class="card" id="settings" aria-labelledby="setH">
-          <div class="card-h"><h2 id="setH">Settings</h2><span class="hint">API connection</span></div>
+          <div class="card-h"><h2 id="setH">Configuración</h2><span class="hint">Conexión con la API</span></div>
           <div class="card-b">
-            <h3 style="font-size:14px;margin:0 0 8px">Appearance</h3>
-            <div class="themeset" role="radiogroup" aria-label="Dashboard theme">
-              <label class="themeopt"><input type="radio" name="theme" value="nova" checked><span><b>Nova</b><small>Teal · soft cards</small></span></label>
-              <label class="themeopt"><input type="radio" name="theme" value="ledger"><span><b>Ledger</b><small>Cream paper · bold ink borders</small></span></label>
+            <h3 style="font-size:14px;margin:0 0 8px">Apariencia</h3>
+            <div class="themeset" role="radiogroup" aria-label="Tema del panel">
+              <label class="themeopt"><input type="radio" name="theme" value="nova" checked><span><b>Nova</b><small>Verde azulado · tarjetas suaves</small></span></label>
+              <label class="themeopt"><input type="radio" name="theme" value="ledger"><span><b>Ledger</b><small>Fondo crema · bordes marcados</small></span></label>
             </div>
             <form id="settingsForm" class="form">
-              <label>API base URL
+              <label>URL base de la API
                 <input id="setUrl" type="url" placeholder="https://rcp.andresgomez.store" autocomplete="off">
               </label>
-              <label>API token
-                <input id="setToken" type="password" placeholder="DASHBOARD_TOKEN from .env" autocomplete="off">
+              <button type="button" class="btn small" id="useITSpecialists">Usar API de ITSpecialists</button>
+              <label>Token de la API
+                <input id="setToken" type="password" placeholder="DASHBOARD_TOKEN del archivo .env" autocomplete="off">
               </label>
               <div class="row">
-                <button type="submit" class="btn primary">Save &amp; connect</button>
+                <button type="submit" class="btn primary">Guardar y conectar</button>
                 <span id="settingsMsg" class="muted small"></span>
               </div>
-              <p class="muted small">Stored only in this browser (localStorage).</p>
+              <p class="muted small">La configuración se guarda en este navegador.</p>
             </form>
-            <h3 style="font-size:14px;margin:14px 0 6px">Agent config</h3>
-            <dl class="kv" id="configBox"><dt>–</dt><dd class="muted">Connect to load.</dd></dl>
+            <h3 style="font-size:14px;margin:14px 0 6px">Configuración del agente</h3>
+            <dl class="kv" id="configBox"><dt>–</dt><dd class="muted">Conéctate para ver la configuración.</dd></dl>
           </div>
         </section>
       </div>
-      <footer class="note" id="footNote">Receptionist console · ITSpecialists. Live data loads from the API after connecting.</footer>
+      <footer class="note" id="footNote">Panel del recepcionista · ITSpecialists. Conéctate para cargar los datos.</footer>
     </main>
   </div>
 </div>
@@ -450,26 +451,27 @@ const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const esc=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const ITSPECIALISTS_API="https://rcp.andresgomez.store";
+
 const store={
-  load(){return{url:localStorage.getItem("rx_api_url")||"https://rcp.andresgomez.store",token:localStorage.getItem("rx_api_token")||""};},
+  load(){return{url:localStorage.getItem("rx_api_url")||ITSPECIALISTS_API,token:localStorage.getItem("rx_api_token")||""};},
   save(u,t){localStorage.setItem("rx_api_url",u);localStorage.setItem("rx_api_token",t);}
 };
-async function api(path){
-  const{url,token}=store.load();
+async function api(path,{url,token}=store.load()){
   const res=await fetch(url.replace(/\/$/,"")+path,{headers:token?{Authorization:"Bearer "+token}:{}});
-  if(!res.ok)throw new Error("API "+res.status+" on "+path);
+  if(!res.ok)throw new Error("API "+res.status+" en "+path);
   return res.json();
 }
 async function apiPost(path,body){
   const{url,token}=store.load();
   const res=await fetch(url.replace(/\/$/,"")+path,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body||{})});
-  if(!res.ok)throw new Error("API "+res.status+" on "+path);
+  if(!res.ok)throw new Error("API "+res.status+" en "+path);
   return res.json();
 }
 async function apiPatch(path,body){
   const{url,token}=store.load();
   const res=await fetch(url.replace(/\/$/,"")+path,{method:"PATCH",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body||{})});
-  if(!res.ok)throw new Error("API "+res.status+" on "+path);
+  if(!res.ok)throw new Error("API "+res.status+" en "+path);
   return res.json();
 }
 
@@ -486,25 +488,27 @@ function applyTheme(name){
 }
 
 const fmtDur=(s)=>s==null?"—":Math.floor(s/60)+"m "+Math.round(s%60)+"s";
-const fmtDate=(iso)=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString();};
-const fmtDay=(iso)=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d)?iso:d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});};
+const fmtDate=(iso)=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString("es-CO");};
+const fmtDay=(iso)=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d)?iso:d.toLocaleDateString("es-CO",{weekday:"short",month:"short",day:"numeric"});};
+const outcomeLabels={message_taken:"Recado recibido",transfer:"Transferencia",transferred:"Transferida",faq_answered:"Pregunta frecuente respondida",no_action:"Sin acciones",caller_hangup:"La persona colgó"};
+const formatOutcomes=(values)=>(values||[]).map(v=>outcomeLabels[v]||v).join(", ");
 const initials=(s)=>String(s||"?").replace(/[^A-Za-z0-9+ ]/g,"").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"??";
 
 function showNotConnected(){
-  setConn("idle","Set API token first");
-  $("#greetSub").textContent="Enter your API URL and token in Settings to connect.";
-  ["#callsList","#msgList","#feed","#spendBody"].forEach(s=>{$(s).innerHTML="<p class=\"muted\">Not connected — set your API token in Settings.</p>";});
+  setConn("idle","Configura el token de la API");
+  $("#greetSub").textContent="Ingresa la URL y el token de la API en Configuración.";
+  ["#callsList","#msgList","#feed","#spendBody"].forEach(s=>{$(s).innerHTML="<p class=\"muted\">Sin conexión. Configura el token de la API.</p>";});
 }
 
 function renderHead(){
   const h=new Date().getHours();
-  $("#greetTitle").textContent=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+  $("#greetTitle").textContent=h<12?"Buenos días":h<18?"Buenas tardes":"Buenas noches";
   const st=cache.status||{};
-  const today=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
-  $("#greetSub").textContent=today+" · "+(st.calls_recorded??0)+" calls recorded · "+(st.messages_recorded??0)+" messages taken.";
+  const today=new Date().toLocaleDateString("es-CO",{weekday:"long",month:"short",day:"numeric"});
+  $("#greetSub").textContent=today+" · "+(st.calls_recorded??0)+" llamadas registradas · "+(st.messages_recorded??0)+" recados recibidos.";
   $("#navCallCount").textContent=st.calls_recorded??"–";
   $("#navMsgCount").textContent=st.messages_recorded??"–";
-  $("#footNote").textContent="Receptionist console · "+(st.business_slug||"ITSpecialists")+" · data from "+store.load().url;
+  $("#footNote").textContent="Panel del recepcionista · "+(st.business_slug||"ITSpecialists")+" · Datos de "+store.load().url;
 }
 
 function renderKpis(){
@@ -515,25 +519,25 @@ function renderKpis(){
   $("#kpiBal").textContent=sp.balance!=null?"$"+sp.balance.toFixed(2):"–";
   $("#kpiBalSub").textContent=sp.currency?("Twilio · "+sp.currency):"–";
   $("#kpiLast").textContent=st.last_call_at?fmtDay(st.last_call_at):"–";
-  $("#kpiLastSub").textContent=st.last_call_at?fmtDate(st.last_call_at):"no calls yet";
+  $("#kpiLastSub").textContent=st.last_call_at?fmtDate(st.last_call_at):"Sin llamadas";
   const today=new Date().toDateString();
   const nToday=cache.calls.filter(c=>c.start&&new Date(c.start).toDateString()===today).length;
-  $("#kpiCallsSub").textContent=nToday+" today";
+  $("#kpiCallsSub").textContent=nToday+" hoy";
   $("#kpiMsgsSub").textContent=(st.messages_recorded??0)+" total";
 }
 
 function renderCalls(){
   const box=$("#callsList");
-  if(!cache.calls.length){box.innerHTML="<p class=\"muted\">No calls yet.</p>";return;}
+  if(!cache.calls.length){box.innerHTML="<p class=\"muted\">Aún no hay llamadas.</p>";return;}
   box.innerHTML=cache.calls.map((c,i)=>{
-    const out=(c.outcomes||[]).join(", ");
+    const out=formatOutcomes(c.outcomes);
     const flags=[c.message_taken?"message":"",c.transfer_target?"transfer":""].filter(Boolean).join(" ");
     const search=[c.caller,c.call_id,out,flags].join(" ").toLowerCase();
     return "<div class=\"qrow od-row\" data-i=\""+i+"\" data-flags=\""+esc(flags)+"\" data-search=\""+esc(search)+"\">"
       +"<span class=\"qpip od-fixed\">"+esc(initials(c.caller))+"</span>"
-      +"<span class=\"od-field od-fill\"><b>"+esc(c.caller||"Unknown caller")+(c.message_taken?" <span class=\"badge b-queue\">Message</span>":"")+(c.transfer_target?" <span class=\"badge b-wait\">Transfer</span>":"")+"</b>"
+      +"<span class=\"od-field od-fill\"><b>"+esc(c.caller||"Persona desconocida")+(c.message_taken?" <span class=\"badge b-queue\">Recado</span>":"")+(c.transfer_target?" <span class=\"badge b-wait\">Transferencia</span>":"")+"</b>"
       +"<small>"+esc(fmtDate(c.start))+" · "+esc(fmtDur(c.duration_seconds))+(out?" · "+esc(out):"")+"</small></span>"
-      +"<span class=\"hint od-fixed small muted\">Transcript ›</span></div>"
+      +"<span class=\"hint od-fixed small muted\">Transcripción ›</span></div>"
       +"<div class=\"calldetail\" id=\"cd"+i+"\" hidden></div>";
   }).join("");
   applyFilters();
@@ -547,10 +551,10 @@ async function toggleCallDetail(row){
   if(!open)return;
   det.hidden=false;
   if(det.dataset.loaded)return;
-  det.innerHTML="<p class=\"muted\">Loading transcript…</p>";
+  det.innerHTML="<p class=\"muted\">Cargando transcripción…</p>";
   try{
     const d=await api("/api/calls/"+encodeURIComponent(cache.calls[+i].call_id));
-    const segs=(d.segments||[]).map(s=>"<div><b>"+(s.role==="user"?"Caller:":"Agent:")+"</b> "+esc(s.text)+"</div>").join("")||"<p class=\"muted\">No segments.</p>";
+    const segs=(d.segments||[]).map(s=>"<div><b>"+(s.role==="user"?"Persona:":"Agente:")+"</b> "+esc(s.text)+"</div>").join("")||"<p class=\"muted\">Sin segmentos.</p>";
     det.innerHTML="<div class=\"transcript\">"+segs+"</div>";
     det.dataset.loaded="1";
   }catch(e){det.innerHTML="<p class=\"error\">"+esc(e.message)+"</p>";}
@@ -559,14 +563,14 @@ async function toggleCallDetail(row){
 function renderMessages(){
   const box=$("#msgList");
   const n=cache.messages.length;
-  $("#msgBadge").textContent=n?n+" taken":"none yet";
-  if(!n){box.innerHTML="<p class=\"muted\">No messages taken yet. They appear here when a caller leaves one.</p>";return;}
+  $("#msgBadge").textContent=n?n+" recibidos":"Sin recados";
+  if(!n){box.innerHTML="<p class=\"muted\">Aún no hay recados. Aparecerán aquí cuando alguien deje uno.</p>";return;}
   box.innerHTML=cache.messages.map(m=>{
     const search=[m.caller_name,m.caller_company,m.callback_number,m.caller_phone,m.message].join(" ").toLowerCase();
-    const sub=[m.caller_company||"",m.callback_number||"no callback",fmtDate(m.timestamp)].filter(Boolean).join(" · ");
-    const fromLine=m.caller_phone&&m.caller_phone!==m.callback_number?"<small style=\"color:var(--muted)\">Called from "+esc(m.caller_phone)+"</small>":"";
+    const sub=[m.caller_company||"",m.callback_number||"Sin número de devolución",fmtDate(m.timestamp)].filter(Boolean).join(" · ");
+    const fromLine=m.caller_phone&&m.caller_phone!==m.callback_number?"<small style=\"color:var(--muted)\">Llamó desde "+esc(m.caller_phone)+"</small>":"";
     return "<div class=\"msg\" data-search=\""+esc(search)+"\"><span class=\"qpip\">"+esc(initials(m.caller_name))+"</span>"
-      +"<div style=\"flex:1;min-width:0\"><div class=\"od-row\"><b>"+esc(m.caller_name||"Unknown")+"</b><small style=\"color:var(--muted)\">· "+esc(sub)+"</small></div>"+fromLine
+      +"<div style=\"flex:1;min-width:0\"><div class=\"od-row\"><b>"+esc(m.caller_name||"Sin nombre")+"</b><small style=\"color:var(--muted)\">· "+esc(sub)+"</small></div>"+fromLine
       +"<div class=\"bubble\">"+esc(m.message||"")+"</div></div></div>";
   }).join("");
   applyFilters();
@@ -575,10 +579,10 @@ function renderMessages(){
 function renderFeed(){
   const box=$("#feed");
   const ev=[];
-  cache.calls.slice(0,20).forEach(c=>{if(c.start)ev.push({t:new Date(c.start),html:"Call from <b>"+esc(c.caller||"?")+"</b> — "+esc(fmtDur(c.duration_seconds))+((c.outcomes||[]).length?" · "+esc(c.outcomes.join(", ")):"")});});
-  cache.messages.slice(0,20).forEach(m=>{if(m.timestamp)ev.push({t:new Date(m.timestamp),html:"Message from <b>"+esc(m.caller_name||"?")+"</b> — "+esc(String(m.message||"").slice(0,80))});});
+  cache.calls.slice(0,20).forEach(c=>{if(c.start)ev.push({t:new Date(c.start),html:"Llamada de <b>"+esc(c.caller||"?")+"</b> — "+esc(fmtDur(c.duration_seconds))+((c.outcomes||[]).length?" · "+esc(formatOutcomes(c.outcomes)):"")});});
+  cache.messages.slice(0,20).forEach(m=>{if(m.timestamp)ev.push({t:new Date(m.timestamp),html:"Recado de <b>"+esc(m.caller_name||"?")+"</b> — "+esc(String(m.message||"").slice(0,80))});});
   ev.sort((a,b)=>b.t-a.t);
-  box.innerHTML=ev.length?ev.slice(0,10).map(e=>"<div class=\"feeditem\"><time>"+esc(e.t.toLocaleDateString(undefined,{month:"short",day:"numeric"}))+" "+esc(e.t.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"}))+"</time><span>"+e.html+"</span></div>").join(""):"<p class=\"muted\">No activity yet.</p>";
+  box.innerHTML=ev.length?ev.slice(0,10).map(e=>"<div class=\"feeditem\"><time>"+esc(e.t.toLocaleDateString("es-CO",{month:"short",day:"numeric"}))+" "+esc(e.t.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}))+"</time><span>"+e.html+"</span></div>").join(""):"<p class=\"muted\">Aún no hay actividad.</p>";
 }
 
 function renderChart(){
@@ -588,7 +592,7 @@ function renderChart(){
   const counts=days.map(d=>cache.calls.filter(c=>c.start&&new Date(c.start).toDateString()===key(d)).length);
   const max=Math.max(1,...counts);
   $("#chart").innerHTML=counts.map((n,i)=>"<div class=\"bar"+(i===4?" today":"")+"\" style=\"height:"+Math.max(8,Math.round(n/max*100))+"%\"><span>"+n+"</span></div>").join("");
-  $("#axis").innerHTML=days.map(d=>"<span>"+esc(d.toLocaleDateString(undefined,{weekday:"short"}))+"</span>").join("");
+  $("#axis").innerHTML=days.map(d=>"<span>"+esc(d.toLocaleDateString("es-CO",{weekday:"short"}))+"</span>").join("");
   const durs=cache.calls.map(c=>c.duration_seconds).filter(v=>v!=null);
   $("#kpiAvgDur").textContent=durs.length?fmtDur(durs.reduce((a,b)=>a+b,0)/durs.length):"–";
 }
@@ -597,43 +601,43 @@ function renderSpend(){
   const box=$("#spendBody");
   const s=cache.spend||{};
   if(s.error){box.innerHTML="<p class=\"error\">"+esc(s.error)+"</p>";return;}
-  if(s.balance==null){box.innerHTML="<p class=\"muted\">No spend data.</p>";return;}
+  if(s.balance==null){box.innerHTML="<p class=\"muted\">Sin datos de consumo.</p>";return;}
   const rows=(s.month_categories||[]).map(c=>"<tr><td>"+esc(c.category)+"</td><td>"+esc(c.used)+" "+esc(c.unit)+"</td><td>$"+esc(Number(c.price).toFixed(4))+"</td></tr>").join("");
-  box.innerHTML="<div class=\"kpi od-stat\" style=\"margin-bottom:12px\"><small>Twilio balance ("+esc(s.currency||"")+")</small><strong>$"+esc(s.balance.toFixed(2))+"</strong></div>"
-    +(rows?"<div class=\"tablewrap\"><table class=\"data\"><tr><th>Category</th><th>Used</th><th>Cost</th></tr>"+rows+"</table></div>":"<p class=\"muted\">No usage recorded this month.</p>");
+  box.innerHTML="<div class=\"kpi od-stat\" style=\"margin-bottom:12px\"><small>Saldo de Twilio ("+esc(s.currency||"")+")</small><strong>$"+esc(s.balance.toFixed(2))+"</strong></div>"
+    +(rows?"<div class=\"tablewrap\"><table class=\"data\"><tr><th>Categoría</th><th>Uso</th><th>Costo</th></tr>"+rows+"</table></div>":"<p class=\"muted\">Sin consumo registrado este mes.</p>");
 }
 
 function renderTestCallers(){
   const sel=$("#testCaller");
   if(!sel)return;
-  sel.innerHTML="<option value=\"\">Unknown caller</option>"+cache.callers.map(c=>"<option value=\""+esc(c.phone)+"\">"+esc(c.company)+" · "+esc(c.phone)+"</option>").join("");
+  sel.innerHTML="<option value=\"\">Persona desconocida</option>"+cache.callers.map(c=>"<option value=\""+esc(c.phone)+"\">"+esc(c.company)+" · "+esc(c.phone)+"</option>").join("");
 }
 
 async function submitTestCall(e){
   e.preventDefault();
   const btn=$("#testStart"),msg=$("#testMsg");
-  btn.disabled=true;msg.textContent="Creating room…";
+  btn.disabled=true;msg.textContent="Creando sala…";
   $("#testResult").hidden=true;
   try{
     const r=await apiPost("/api/test-call",{caller_phone:$("#testCaller").value});
     $("#testUrl").value=r.url;
     $("#testRoom").textContent=r.room;
     $("#testResult").hidden=false;
-    msg.textContent="Agent dispatched — join within 15 min.";
-    toast("Test room ready.");
-  }catch(err){msg.textContent="Failed: "+err.message;}
+    msg.textContent="El agente está listo. Únete en los próximos 15 minutos.";
+    toast("Sala de prueba lista.");
+  }catch(err){msg.textContent="Error: "+err.message;}
   btn.disabled=false;
 }
 
 function copyTestUrl(){
   const input=$("#testUrl");
-  const done=()=>toast("Link copied.");
+  const done=()=>toast("Enlace copiado.");
   if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(input.value).then(done,()=>toast("Copy failed — long-press the link."));
+    navigator.clipboard.writeText(input.value).then(done,()=>toast("No se pudo copiar. Mantén pulsado el enlace para copiarlo."));
     return;
   }
   try{input.select();document.execCommand("copy");done();}
-  catch(e){toast("Copy failed — long-press the link.");}
+  catch(e){toast("No se pudo copiar. Mantén pulsado el enlace para copiarlo.");}
 }
 
 const VOICES=["alloy","ash","ballad","coral","echo","fable","marin","nova","onyx","sage","shimmer","verse"];
@@ -650,22 +654,22 @@ function fillVoiceForm(){
 async function submitVoice(e){
   e.preventDefault();
   const btn=$("#voiceSave"),msg=$("#voiceMsg");
-  btn.disabled=true;msg.textContent="Saving…";
+  btn.disabled=true;msg.textContent="Guardando…";
   try{
     const r=await apiPatch("/api/config",{voice_id:$("#voiceId").value,greeting:$("#voiceGreet").value,max_duration_min:parseInt($("#voiceMax").value,10)});
     const v=(r.values||{});
     if(v.voice_id)$("#voiceId").value=v.voice_id;
     if(v.greeting)$("#voiceGreet").value=v.greeting;
-    msg.textContent="Saved — applies to the next call.";
-    toast("Voice settings saved.");
-  }catch(err){msg.textContent="Failed: "+err.message;}
+    msg.textContent="Cambios guardados. Se aplican desde la siguiente llamada.";
+    toast("Configuración de voz guardada.");
+  }catch(err){msg.textContent="Error: "+err.message;}
   btn.disabled=false;
 }
 
 async function previewVoice(){
   const v=$("#voiceId").value,msg=$("#voiceMsg");
-  if(v==="marin"||v==="verse"){toast("No preview for "+v+" — use a test call.");return;}
-  msg.textContent="Loading preview…";
+  if(v==="marin"||v==="verse"){toast("No hay muestra para "+v+". Inicia una llamada de prueba.");return;}
+  msg.textContent="Cargando muestra…";
   try{
     const{url,token}=store.load();
     const res=await fetch(url.replace(/\/$/,"")+"/api/voice-preview/"+encodeURIComponent(v),{headers:token?{Authorization:"Bearer "+token}:{}});
@@ -673,15 +677,15 @@ async function previewVoice(){
     const player=$("#voiceAudio");
     player.src=URL.createObjectURL(await res.blob());
     await player.play();
-    msg.textContent="Playing "+v+".";
-  }catch(err){msg.textContent="Failed: "+err.message;}
+    msg.textContent="Reproduciendo "+v+".";
+  }catch(err){msg.textContent="Error: "+err.message;}
 }
 
 function renderConfig(){
   const box=$("#configBox");
   const c=cache.config;
-  if(!c){box.innerHTML="<dt>–</dt><dd class=\"muted\">Connect to load.</dd>";return;}
-  const rows=[["Business",c.business+" ("+(c.type||"")+")"],["Timezone",c.timezone],["Voice model",c.model],["Voice",c.voice],["Languages",(c.languages||[]).join(", ")],["FAQs",c.faqs],["Transfer targets",c.transfers],["Greeting",c.greeting]];
+  if(!c){box.innerHTML="<dt>–</dt><dd class=\"muted\">Conéctate para ver la configuración.</dd>";return;}
+  const rows=[["Negocio",c.business+" ("+(c.type||"")+")"],["Zona horaria",c.timezone],["Modelo de voz",c.model],["Voz",c.voice],["Idiomas",(c.languages||[]).join(", ")],["Preguntas frecuentes",c.faqs],["Destinos de transferencia",c.transfers],["Saludo",c.greeting]];
   box.innerHTML=rows.map(([k,v])=>"<dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd>").join("");
 }
 
@@ -698,63 +702,74 @@ function applyFilters(){
 }
 
 async function loadAll(){
-  setConn("idle","Connecting…");
+  setConn("idle","Conectando…");
   const res=await Promise.allSettled([api("/api/status"),api("/api/calls?limit=200"),api("/api/messages?limit=50"),api("/api/spend"),api("/api/config"),api("/api/known-callers")]);
   const val=(i)=>res[i].status==="fulfilled"?res[i].value:null;
   const fail=res.find(r=>r.status==="rejected");
-  if(fail){setConn("err","Connection failed");toast("API error: "+fail.reason.message);return;}
+  if(fail){setConn("err","No se pudo conectar");toast("Error de API: "+fail.reason.message);return;}
   cache.status=val(0);cache.calls=val(1).calls||[];cache.messages=val(2).messages||[];cache.spend=val(3);cache.config=val(4);cache.callers=(val(5)||{}).callers||[];
-  setConn("ok","Connected");
+  setConn("ok","Conectado");
   renderHead();renderKpis();renderCalls();renderMessages();renderFeed();renderChart();renderSpend();renderConfig();renderTestCallers();fillVoiceForm();
 }
 
 function download(name,text){
-  if(typeof URL==="undefined"||!URL.createObjectURL){toast("Export not available in this browser.");return;}
+  if(typeof URL==="undefined"||!URL.createObjectURL){toast("Este navegador no permite exportar.");return;}
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));
   a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 function exportCSV(){
-  if(!cache.calls.length&&!cache.messages.length){toast("Nothing to export yet.");return;}
+  if(!cache.calls.length&&!cache.messages.length){toast("Aún no hay datos para exportar.");return;}
   const q=(v)=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"";
   let out="type,when,caller,callback,duration_s,detail\n";
   cache.calls.forEach(c=>{out+=["call",c.start,c.caller,"",c.duration_seconds,(c.outcomes||[]).join("|")].map(q).join(",")+"\n";});
   cache.messages.forEach(m=>{out+=["message",m.timestamp,m.caller_name,m.callback_number,"",m.message].map(q).join(",")+"\n";});
   const day=new Date().toISOString().slice(0,10);
-  download("itspecialists-day-"+day+".csv",out);
-  toast("Day report exported ("+(cache.calls.length+cache.messages.length)+" rows).");
+  download("itspecialists-informe-"+day+".csv",out);
+  toast("Informe del día exportado ("+(cache.calls.length+cache.messages.length)+" filas).");
 }
 
 // Events
 document.addEventListener("click",e=>{
   const soon=e.target.closest("[data-soon]");
-  if(soon){toast(soon.dataset.soon+" — coming soon.");return;}
+  if(soon){toast(soon.dataset.soon+" · próximamente.");return;}
   const tab=e.target.closest(".tab");
   if(tab){$$(".tab").forEach(x=>x.setAttribute("aria-selected","false"));tab.setAttribute("aria-selected","true");callFilter=tab.dataset.filter;applyFilters();return;}
   const row=e.target.closest("#callsList .qrow");
   if(row){toggleCallDetail(row);}
 });
 $("#globalSearch").addEventListener("input",applyFilters);
-$("#callsRefresh").addEventListener("click",async()=>{try{cache.calls=(await api("/api/calls?limit=200")).calls||[];renderCalls();renderChart();toast("Calls refreshed.");}catch(e){toast(e.message);}});
-$("#msgRefresh").addEventListener("click",async()=>{try{cache.messages=(await api("/api/messages?limit=50")).messages||[];renderMessages();toast("Messages refreshed.");}catch(e){toast(e.message);}});
-$("#spendRefresh").addEventListener("click",async()=>{try{cache.spend=await api("/api/spend");renderSpend();renderKpis();toast("Spend refreshed.");}catch(e){toast(e.message);}});
+$("#callsRefresh").addEventListener("click",async()=>{try{cache.calls=(await api("/api/calls?limit=200")).calls||[];renderCalls();renderChart();toast("Llamadas actualizadas.");}catch(e){toast(e.message);}});
+$("#msgRefresh").addEventListener("click",async()=>{try{cache.messages=(await api("/api/messages?limit=50")).messages||[];renderMessages();toast("Recados actualizados.");}catch(e){toast(e.message);}});
+$("#spendRefresh").addEventListener("click",async()=>{try{cache.spend=await api("/api/spend");renderSpend();renderKpis();toast("Consumo actualizado.");}catch(e){toast(e.message);}});
 $("#exportBtn").addEventListener("click",exportCSV);
-$("#replyForm").addEventListener("submit",e=>{e.preventDefault();toast("Replies — coming soon.");});
+$("#replyForm").addEventListener("submit",e=>{e.preventDefault();toast("Las respuestas estarán disponibles próximamente.");});
 $("#testForm").addEventListener("submit",submitTestCall);
 $("#voiceForm").addEventListener("submit",submitVoice);
 $("#voicePlay").addEventListener("click",previewVoice);
 $("#testCopy").addEventListener("click",copyTestUrl);
 document.addEventListener("change",e=>{
   const r=e.target&&e.target.closest?e.target.closest('input[name="theme"]'):null;
-  if(r){applyTheme(r.value);toast("Theme: "+r.value+".");}
+  if(r){applyTheme(r.value);toast("Tema: "+r.value+".");}
+});
+$("#useITSpecialists").addEventListener("click",()=>{
+  $("#setUrl").value=ITSPECIALISTS_API;
+  $("#setToken").value=store.load().url.replace(/\/$/,"")===ITSPECIALISTS_API?store.load().token:"";
+  $("#setToken").focus();
 });
 $("#settingsForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  store.save($("#setUrl").value.trim(),$("#setToken").value.trim());
-  $("#settingsMsg").textContent="Saved. Connecting…";
-  try{await api("/api/status");$("#settingsMsg").textContent="Connected.";loadAll();}
-  catch(err){$("#settingsMsg").textContent="Failed: "+err.message;setConn("err","Connection failed");}
+  const url=$("#setUrl").value.trim();
+  const token=$("#setToken").value.trim();
+  $("#settingsMsg").textContent="Conectando…";
+  try{
+    await api("/api/status",{url,token});
+    store.save(url,token);
+    $("#settingsMsg").textContent="Conectado.";
+    loadAll();
+  }
+  catch(err){$("#settingsMsg").textContent="Error: "+err.message;setConn("err","No se pudo conectar");}
 });
 
 // Side nav active section
@@ -772,7 +787,7 @@ $("#settingsForm").addEventListener("submit",async e=>{
   const{url,token}=store.load();
   $("#setUrl").value=url;$("#setToken").value=token;
   const h=new Date().getHours();
-  $("#greetTitle").textContent=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+  $("#greetTitle").textContent=h<12?"Buenos días":h<18?"Buenas tardes":"Buenas noches";
   if(token)loadAll();
   else showNotConnected();
 })();
